@@ -1,0 +1,14 @@
+{
+  "raw_rows": 646082,
+  "outside_month": 163,
+  "trips": 645919,
+  "both_stations": 499924,
+  "missing_station": 145995,
+  "median_min": 8.72,
+  "mean_min": 13.51,
+  "under_60_seconds": 14899,
+  "no_start_electric": 87590,
+  "no_start_classic": 0,
+  "route_files": 24,
+  "all_trips": 10815646
+}

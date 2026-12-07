@@ -1,0 +1,8 @@
+.venv/
+
+raw_data/
+
+pull_data.py
+
+
+data/august_2026_clean.csv

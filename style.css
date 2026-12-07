@@ -1,0 +1,42 @@
+
+
+:root {
+    --red: #A61E32; /*D.C. Flag red: Headings, Bikes leaving an area*/
+    --blue: #2B6CA3; /* Bikes arriving, rain, etc. */
+    --ink:   #22233F; /*Black text, member riders*/
+    --ochre: #BC7410;   /* casual riders */
+    --soft: #586872;    /* captions, axis labels */
+    --line: #D5DDE1;    /* thin lines, gridlines */
+    --mist: #EFF3F5;    /* light background */
+}
+
+
+body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    color: var(--ink);
+    background: white;
+}
+
+section {
+    margin-top: 72px;
+}
+
+h1, h2 {
+    color: var(--red);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: 56px;
+    border-bottom: 1px solid var(--blue);
+    padding-bottom: 16px;
+}
+
+h2 { 
+    font-size: 34px;
+     margin-bottom: 8px;
+}
+
