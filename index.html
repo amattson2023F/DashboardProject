@@ -8,12 +8,46 @@
     <title>Dashboard Project</title>
 </head>
 <body>
-    <h1> Biking In the D.C. Metro Area</h1>
-    
-    <section>
-        <h2> Headline </h2>
-        <div id="hourly-chart"> </div>
-    </section>
+    <header>
+        <h1> Biking In the D.C. Metro Area</h1>
+        <div id="introduction">
+            <!-- Add introduction content here. -->
+        </div>
+        <nav aria-label="Dashboard sections">
+            <a href="#story">Story</a>
+            <a href="#explore-the-data">Explore</a>
+            <a href="#about-the-data">About the Data</a>
+            <a href="#analysis-takeaways">Analysis / Takeaways</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="story" aria-labelledby="story-heading">
+            <h2 id="story-heading">Story</h2>
+            <!-- Add story content here. -->
+        </section>
+
+        <section id="explore-the-data" aria-labelledby="explore-heading">
+            <h2 id="explore-heading">Explore</h2>
+            <div id="hourly-chart"></div>
+            <!-- Add charts and data exploration here. -->
+        </section>
+
+        <section id="about-the-data" aria-labelledby="about-heading">
+            <h2 id="about-heading">About the Data</h2>
+            <!-- Add information about the data here. -->
+        </section>
+
+        <section id="analysis-takeaways" aria-labelledby="analysis-heading">
+            <h2 id="analysis-heading">Analysis / Takeaways</h2>
+            <!-- Add analysis and takeaways here. -->
+        </section>
+    </main>
+
+    <footer>
+        <p>Aaron Ahmad, Alisha Mattson, and Quinn Domanski, Group 1 CS 5764 Information Visualization, December 2026</p>
+        <p>Data: Capital Bikeshare Trip History Data, NCEI DMV Weather Data</p>
+    </footer>
 
     <script src="script.js"></script>
 
