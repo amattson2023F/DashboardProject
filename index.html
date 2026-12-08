@@ -8,20 +8,29 @@
     <title>Dashboard Project</title>
 </head>
 <body>
-    <header>
-        <h1> Biking In the D.C. Metro Area</h1>
-        <div id="introduction">
-            <!-- Add introduction content here. -->
+    <header class="flag">
+        <div class="stars" aria-hidden="true">★★★</div>
+        <div class="bar">
+            <h1 class="site-title">Biking in the D.C. Metro Area</h1>
+            <nav aria-label="Dashboard sections">
+                <a href="#story">Story</a>
+                <a href="#explore-the-data">Explore</a>
+                <a href="#about-the-data">About the Data</a>
+                <a href="#analysis-takeaways">Takeaways</a>
+            </nav>
         </div>
-        <nav aria-label="Dashboard sections">
-            <a href="#story">Story</a>
-            <a href="#explore-the-data">Explore</a>
-            <a href="#about-the-data">About the Data</a>
-            <a href="#analysis-takeaways">Analysis / Takeaways</a>
-        </nav>
+        <div class="bar thin"></div>
     </header>
 
     <main>
+        <section id="home">
+            <h2 class="claim">YOUR CLAIM GOES HERE</h2>
+            <p>YOUR EXPLANATION GOES HERE</p>
+            <h3>Average trips started each hour</h3>
+            <div id="hourly-chart"></div>
+            <p class="caption">Based on 645,919 Capital Bikeshare trips in August 2026 (21 weekdays and 10 weekend days).</p>
+        </section>
+
         <section id="story" aria-labelledby="story-heading">
             <h2 id="story-heading">Story</h2>
             <!-- Add story content here. -->
