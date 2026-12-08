@@ -14,6 +14,7 @@
         <div class="bar">
             <h1 class="site-title">Biking in the D.C. Metro Area</h1>
             <nav aria-label="Dashboard sections">
+                <a href="#home">Home</a>
                 <a href="#story">Story</a>
                 <a href="#explore-the-data">Explore</a>
                 <a href="#about-the-data">About the Data</a>
@@ -34,13 +35,79 @@
 
         <section id="story" aria-labelledby="story-heading">
             <h2 id="story-heading">Story</h2>
-            <!-- Add story content here. -->
+
+            <h3>The bikes go downtown, then come home</h3>
+            <p>On weekday mornings, bikes leave neighborhoods like Columbia Heights and pile up near downtown offices. In the evening, the flow reverses.</p>
+            <h4>Net flow at the 12 most unbalanced stations, weekdays</h4>
+            <p class="caption">
+                <span style="color: var(--red)">■</span> More bikes leave
+                <span style="color: var(--blue)">■</span> More bikes arrive
+            </p>
+            <div id="flow-chart"></div>
+            <p class="caption">August 2026 weekdays. This does not show whether a station ran out of bikes or docks.</p>
+
+            <h3>Near the monuments, rides run long</h3>
+            <p>At Farragut Square, the typical ride is 7.5 minutes and 46% of trips start in weekday rush hours. At the Lincoln Memorial, it is 21.9 minutes and only 15% start in the weekday rush.</p>
+            <h4>Long rides don't happen at rush-hour</h4>
+            <div id ="station-chart"></div>
+            <p><b>What to notice:</b> of the 17 stations with long rides, 15 have less than 30% of their trips in rush hour.</p> 
         </section>
 
         <section id="explore-the-data" aria-labelledby="explore-heading">
             <h2 id="explore-heading">Explore</h2>
+            <div class = "controls">
+                <label> Rider
+                    <select id = "rider">
+                        <option value = "all">All riders</option>
+                        <option value = "member">Members</option>
+                        <option value = "casual"> Casual riders</option>
+                    </select>
+                </label>
+                <label> Bike
+                    <select id = "bike">
+                        <option value = "all">All Bike Types</option>
+                        <option value = "electric">Electric</option>
+                        <option value = "classic">Classic</option>
+                    </select>
+                </label>
+            </div>
+            <h3> Average Trips Started Each Hour</h3>
+            <div id="explore-lines"></div>
+            <p class="caption">August 2026. The scale changes with different choices. Compare the shape of the lines, not just the height.</p>
             <div id="hourly-chart"></div>
-
+            <h3>How long is your trip?</h3>
+<div class="controls">
+    <label>From <input id="from" list="station-list" value="8th & F St NE"></label>
+    <label>To <input id="to" list="station-list" value="Columbus Circle / Union Station"></label>
+    <label>When
+        <select id="time">
+            <option value="all">Any time</option>
+            <option value="0">Weekday 7–10 AM</option>
+            <option value="1">Weekday 4–7 PM</option>
+            <option value="2">Weekday off-peak</option>
+            <option value="3">Weekend</option>
+        </select>
+    </label>
+</div>
+<datalist id="station-list"></datalist>
+<p id="trip-answer"></p>
+<h4>How long other riders took</h4>
+<div id="trip-chart"></div>
+<p class="caption">August 2026 trips between these two stations. Minutes are rounded up. The longest 5% of trips are not drawn.</p>            
+            <h3>Is a membership worth it?</h3>
+            <div class="controls">
+                <label>Minutes per ride <input id="cost-min" type="number" min="1" max="240" value="9"></label>
+                <label>Rides per week <input id="cost-rides" type="number" min="0" max="50" value="5"></label>
+                <label>Bike
+                    <select id="cost-bike">
+                        <option value="electric">Electric</option>
+                        <option value="classic">Classic</option>
+                    </select>
+                </label>
+            </div>
+            <h4>Cost over 30 days</h4>
+            <div id="cost-chart"></div>
+            <p class="caption">Prices from capitalbikeshare.com/pricing, December 2026, before tax. The annual plan is spread over the year.</p>
         </section>
 
         <section id="about-the-data" aria-labelledby="about-heading">
