@@ -1,13 +1,11 @@
-
-
 d3.csv("data/hourly.csv", d3.autoType).then(data => {
     data.forEach(d => {
         const day = d.date.getUTCDay();              // 0 = Sunday, 6 = Saturday
         d.dayType = (day === 0 || day === 6) ? "Weekend" : "Weekday";
     });
-    drawlines("#hourly-chart", [
-        {name: "Weekdays", color: "#22333F", values: hourlyAverage(data, "Weekday"), peaks: [8, 17]},
-        {name: "Weekends", color: "#334552", values: hourlyAverage(data, "Weekend"), peaks: [3]}
+    drawLines("#hourly-chart", [
+        {name: "Weekdays", color: "#000000", values: hourlyAverage(data, "Weekday"), peaks: [8, 17]},
+        {name: "Weekends", color: "#6e767c", values: hourlyAverage(data, "Weekend"), peaks: [15]}
     ]);
 });
 
@@ -33,7 +31,7 @@ function drawLines(id, series) {
         .call(d3.axisLeft(y).ticks(5).tickSize(-(width - m.left - m.right)));
     svg.append("g").attr("class", "grid").attr("transform", `translate(0,${height - m.bottom})`)
         .call(d3.axisBottom(x).tickValues([0, 3, 6, 9, 12, 15, 18, 21]).tickFormat(hourLabel));
-    svg.append("text").attr("x", 0).attr("y", 20).text("Average trips per hour");
+    svg.append("text").attr("x", 0).attr("y", 20).text("Average trips per hour (Weekend vs. Weekday)");
     svg.append("text").attr("x", width - m.right).attr("y", height - 6).attr("text-anchor", "end").text("Hour the trip started");
 
 
