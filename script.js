@@ -11,11 +11,10 @@ d3.csv("data/hourly.csv", d3.autoType).then(data => {
     ]);
 });
 
-
-function hourlyAverage(data, dayType, rider = "all", bike="all") {
-    const days = dataType === "Weekday" ? 21 : 10;
-    const rows = data.filter(d = > d.dayType === dayType
-        && (ride === "all" || d.rider === rider)
+function hourlyAverage(data, dayType, rider = "all", bike = "all") {
+    const days = dayType === "Weekday" ? 21 : 10;
+    const rows = data.filter(d => d.dayType === dayType
+        && (rider === "all" || d.rider === rider)
         && (bike === "all" || d.bike === bike));
     return d3.range(24).map(h => d3.sum(rows.filter(d => d.hour === h), d => d.trips) / days);
 }
