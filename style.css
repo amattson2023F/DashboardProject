@@ -108,20 +108,12 @@ h2 {
      margin-bottom: 8px;
 }
 
-#home { 
-    margin-top: 44px; 
-}
-.claim { 
-    color: var(--ink);
-    font-size: 46px;
-    font-weight: 400;
-    margin: 0 0 12px; 
-}
 
-.caption { 
-    font-size: 14px;
-    color: var(--soft); 
-}
+
+#home { margin-top: 44px; }
+#about-the-data > section { margin-top: 28px; min-height: auto; }
+.claim { color: var(--ink); font-size: 46px; font-weight: 400; margin: 0 0 12px; }
+.caption { font-size: 14px; color: var(--soft); }
 
 section { scroll-margin-top: 140px; } 
 
@@ -133,6 +125,7 @@ svg text {
 
 .grid line { stroke: var(--line); }
 .grid path { display: none; }
+
 
 .controls { 
     display: flex;
@@ -164,3 +157,4 @@ select, input {
     fill: var(--red);
     font-weight:  600;
 }
+

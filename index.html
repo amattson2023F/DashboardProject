@@ -112,7 +112,64 @@
 
         <section id="about-the-data" aria-labelledby="about-heading">
             <h2 id="about-heading">About the Data</h2>
-            <!-- Add information about the data here. -->
+            <p>Our dashboard analyzes Capital Bikeshare activity throughout the Washington, D.C. metropolitan area during August 2026. By combining historical bikeshare trip records with regional weather observations, we explore when, where, and how people use bikeshare as a form of transportation and recreation.</p>
+            <section aria-labelledby="data-sources-heading">
+                <h3 id="data-sources-heading">Data Sources</h3>
+                <h4>Capital Bikeshare System Data</h4>
+                <p>Our primary dataset comes from Capital Bikeshare&#x27;s publicly available historical trip records. The original dataset contains 646,082 trip records and includes information about:</p>
+                <ul>
+                    <li>Trip start and end times</li>
+                    <li>Starting and ending stations</li>
+                    <li>Station locations and coordinates</li>
+                    <li>Membership status (member or casual)</li>
+                    <li>Bike type (classic or electric)</li>
+                </ul>
+                <p>Each record represents an individual bike trip rather than an individual rider.</p>
+                <h4>NOAA Weather Data</h4>
+                <p>Our secondary dataset comes from the National Oceanic and Atmospheric Administration&#x27;s (NOAA) National Centers for Environmental Information (NCEI). It contains 1,425 weather observations from 53 regional weather stations during August 2026.</p>
+                <p>We focused on daily precipitation measurements to explore the relationship between rainfall and bikeshare ridership.</p>
+            </section>
+            <section aria-labelledby="data-matters-heading">
+                <h3 id="data-matters-heading">Why This Data Matters</h3>
+                <p>Understanding how people use Capital Bikeshare can help inform decisions about transportation, resource allocation, and personal mobility throughout the D.C. metropolitan area.</p>
+                <p>For Capital Bikeshare operators, historical trip data can reveal peak demand periods, frequently used station pairs, and stations that may benefit from further capacity checks or bike redistribution.</p>
+                <p>For residents, this data can provide insight into typical trip durations, station activity, and riding patterns, helping them evaluate whether bikeshare and membership fit their transportation needs.</p>
+                <p>For transportation planners, these patterns can serve as preliminary evidence when investigating bicycle infrastructure and mobility needs.</p>
+                <p>Combining ridership with weather data also allows us to explore how environmental conditions relate to transportation behavior.</p>
+            </section>
+            <section aria-labelledby="data-cleaning-heading">
+                <h3 id="data-cleaning-heading">How We Combined and Cleaned the Data</h3>
+                <p>Before conducting our analysis, we cleaned and validated both datasets using Python and pandas to ensure consistency and accuracy.</p>
+                <h4>Cleaning the Bikeshare Data</h4>
+                <p>We converted trip timestamps into a consistent datetime format, calculated trip durations in minutes, and checked for duplicate ride IDs, missing timestamps, and invalid trip durations.</p>
+                <p>We removed 163 trips that started outside of August 2026, leaving 645,919 records for our analysis.</p>
+                <p>Approximately 22.6% of the remaining trips were missing one or both station names. These records were retained for overall ridership and trip duration analysis but excluded from analyses that required both an origin and a destination. Single-station analyses retained trips with the relevant station information available.</p>
+                <h4>Cleaning and Combining the Weather Data</h4>
+                <p>Rather than relying on a single weather station, we calculated the average daily precipitation across available measurements from regional weather stations. We identified 49 missing precipitation measurements, which were excluded from the daily averages.</p>
+                <p>We then grouped bikeshare trips by their starting date and combined the two datasets using their shared date field. All 31 days in August successfully matched with weather records.</p>
+                <h4>Validating the Data</h4>
+                <p>To verify our cleaning process, we checked for duplicate records, invalid durations, missing timestamps, valid rider categories, and unexpected changes in dataset size. We also manually compared random samples of 20 bikeshare records and 20 weather observations against the original datasets. All recorded validation checks passed.</p>
+            </section>
+            <section aria-labelledby="data-limitations-heading">
+                <h3 id="data-limitations-heading">Data Limitations</h3>
+                <p>Although our data provides valuable insight into Capital Bikeshare usage, there are several limitations to consider when interpreting our findings.</p>
+                <h4>Limited Time Frame</h4>
+                <p>Our analysis only covers August 2026. Ridership during this month may not reflect seasonal changes, winter riding behavior, or long-term transportation trends.</p>
+                <h4>Missing Station Information</h4>
+                <p>Approximately 22.6% of trips are missing one or both station names. As a result, station-pair analyses represent a smaller portion of the overall dataset.</p>
+                <h4>Unknown Trip Purpose</h4>
+                <p>The dataset does not explicitly identify whether a trip was taken for commuting, recreation, or another purpose. These behaviors are inferred from trip timing, duration, and station activity.</p>
+                <h4>No Real-Time Availability</h4>
+                <p>Historical trip records do not provide information about live bike availability, dock capacity, or whether a rider was unable to find an available bike. Station net flow indicates directional trip activity rather than exact changes in station inventory.</p>
+                <h4>Limited Geographic Information</h4>
+                <p>Although the data contains starting and ending locations, it does not provide the exact paths taken by riders or reveal demand in areas without existing bikeshare stations.</p>
+                <h4>Weather Granularity</h4>
+                <p>Weather measurements represent regional daily averages rather than hourly or station-specific conditions. This limits our ability to determine how weather affected individual trips or establish a causal relationship between rainfall and ridership.</p>
+                <h4>Limited Rider Information</h4>
+                <p>The dataset does not include unique rider identifiers or demographic information. We can analyze recorded trips but cannot determine how many unique individuals use Capital Bikeshare.</p>
+                <h4>Data Provider Exclusions</h4>
+                <p>Capital Bikeshare excludes staff service trips and trips lasting less than 60 seconds from its published dataset.</p>
+            </section>
         </section>
 
         <section id="analysis-takeaways" aria-labelledby="analysis-heading">
